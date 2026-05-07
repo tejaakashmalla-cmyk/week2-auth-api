@@ -1,51 +1,47 @@
-// =============================================================
+// ================================================================
 // FILE: server.js
-// PURPOSE: Main entry point. Loads environment variables,
-//          connects to MongoDB, then starts the Express server.
-// =============================================================
+// PURPOSE: Main entry point of the app.
+//          Loads env variables, connects to MongoDB,
+//          registers middleware and routes, starts the server.
+// ================================================================
 
-// IMPORTANT: dotenv must be loaded FIRST before anything else
-// It reads the .env file and makes values available via process.env
+// Load .env variables FIRST — before any other imports
 const dotenv = require('dotenv');
 dotenv.config();
 
 const express = require('express');
 const connectDB = require('./config/db');
-const postRoutes = require('./routes/postRoutes');
+const authRoutes = require('./routes/authRoutes');
 
-// Connect to MongoDB before starting the server
+// Connect to MongoDB Atlas
 connectDB();
 
-// Create Express app
 const app = express();
-
-// Read port from .env (defaults to 5000 if not set)
 const PORT = process.env.PORT || 5000;
 
-// =============================================================
-// MIDDLEWARE
-// express.json() parses incoming JSON request bodies
-// Required for POST and PUT routes to read req.body
-// =============================================================
+// ── MIDDLEWARE ────────────────────────────────────────────────
+// Parses incoming JSON request bodies (required for POST routes)
 app.use(express.json());
 
-// =============================================================
-// ROUTES
-// All /posts routes are handled by postRoutes
-// =============================================================
-app.use('/posts', postRoutes);
+// ── ROUTES ────────────────────────────────────────────────────
+// All auth routes are prefixed with /api/auth
+// So /register becomes → /api/auth/register
+app.use('/api/auth', authRoutes);
 
-// Root route — quick health check
+// ── ROOT ROUTE ────────────────────────────────────────────────
 app.get('/', (req, res) => {
   res.json({
     success: true,
-    message: 'Blog API v2 is running with MongoDB!',
+    message: 'Auth API is running!',
+    routes: {
+      register: 'POST /api/auth/register',
+      login: 'POST /api/auth/login',
+      profile: 'GET  /api/auth/profile  (protected)',
+    },
   });
 });
 
-// =============================================================
-// START SERVER
-// =============================================================
+// ── START SERVER ──────────────────────────────────────────────
 app.listen(PORT, () => {
   console.log(`Server is running on http://localhost:${PORT}`);
 });

@@ -1,7 +1,7 @@
 {
-  "name": "blog-api",
-  "version": "2.0.0",
-  "description": "Blog REST API - MERN Internship Week 2 Task 2 (MongoDB + Mongoose)",
+  "name": "auth-api",
+  "version": "1.0.0",
+  "description": "User Authentication API - MERN Internship Week 3",
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
@@ -10,8 +10,10 @@
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "bcryptjs": "^2.4.3",
     "dotenv": "^16.3.1",
     "express": "^4.18.2",
+    "jsonwebtoken": "^9.0.2",
     "mongoose": "^8.0.3"
   },
   "devDependencies": {
